@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Calendar, Clock, User } from "lucide-react";
 import axios from "axios";
-
+import NavBar from "./NavBar";
 const VenueBookingsMini = ({ venueId }) => {
   const [bookings, setBookings] = useState([]);
 
@@ -17,6 +17,7 @@ const VenueBookingsMini = ({ venueId }) => {
 
   return (
     <div className="mt-2">
+    <NavBar />
       <div className="text-xs font-semibold mb-1">Recent Bookings:</div>
       <div className="flex flex-col gap-1">
         {bookings.slice(0, 2).map((booking, idx) => (

@@ -1,5 +1,6 @@
 // src/components/TrainPage.jsx
 import React from 'react';
+import NavBar from './NavBar';
 //  import NavBar from './NavBar';
 // import Footer from './Footer';
 
@@ -8,7 +9,9 @@ const TrainerCard = ({ name, location, audience, image }) => {
   return (
     
     <div className="bg-white rounded-xl shadow-md overflow-hidden w-full sm:w-80">
+
       <div className="relative h-48">
+        
         <img src={image} alt={name} className="w-full h-full object-cover" />
         <span className="absolute top-2 right-2 bg-gray-700 text-white text-xs px-2 py-1 rounded">
           TRAINER
@@ -70,13 +73,17 @@ const Train = () => {
 
 
   return (
+    <>
+      <NavBar />
     <div className="min-h-screen bg-gray-100 py-10 px-6">
+          
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 justify-items-center">
         {trainers.map((trainer, index) => (
           <TrainerCard key={index} {...trainer} />
         ))}
       </div>
     </div>
+    </>
     
   );
 };
