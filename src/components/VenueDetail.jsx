@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_BASE_URL from '../config/api';
 
 const VenueDetail = () => {
   const { venueId } = useParams();
@@ -10,7 +11,7 @@ const VenueDetail = () => {
   const [mapError, setMapError] = useState("");
 
   useEffect(() => {
-    axios.get("https://playgo-backend.onrender.com/api/locations/get").then(res => {
+    axios.get(`${API_BASE_URL}/api/locations/get`).then(res => {
       const allVenues = res.data.flatMap(loc =>
         (loc.venues || []).map(v => ({
           ...v,

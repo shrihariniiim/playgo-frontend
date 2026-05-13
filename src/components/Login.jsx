@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import API_BASE_URL from '../config/api';
 
 function Login() {
   const {
@@ -14,7 +15,7 @@ function Login() {
 
   const onSubmit = async (data) => {
     try {
-      const res = await axios.post("https://playgo-backend.onrender.com/api/auth/login", {
+      const res = await axios.post(`${API_BASE_URL}/api/auth/login`, {
         email: data.email,
         password: data.password,
       });

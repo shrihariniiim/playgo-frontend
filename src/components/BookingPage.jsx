@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_BASE_URL from '../config/api';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { Calendar, Clock, Trash2, User } from "lucide-react";
@@ -27,7 +28,7 @@ const BookingPage = () => {
   // Fetch venue if not passed via state (e.g., on refresh)
   useEffect(() => {
     if (!venue) {
-      axios.get("https://playgo-backend.onrender.com/api/locations/get").then(res => {
+      axios.get(`${API_BASE_URL}/api/locations/get`).then(res => {
         const allVenues = res.data.flatMap(loc =>
           (loc.venues || []).map(v => ({
             ...v,
@@ -85,7 +86,7 @@ const BookingPage = () => {
   useEffect(() => {
     if (venueId) {
       axios
-        .get(`https://playgo-backend.onrender.com/api/bookings/venue/${venueId}`)
+        .get(`${API_BASE_URL}/api/bookings/venue/${venueId}`)
         .then(res => setVenueBookings(res.data))
         .catch(() => setVenueBookings([]));
     }
@@ -140,7 +141,7 @@ const BookingPage = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        "https://playgo-backend.onrender.com/api/bookings/create",
+        `${API_BASE_URL}/api/bookings/create`,
         cartItem,
         { headers: { Authorization: `Bearer ${token}` } }
       );

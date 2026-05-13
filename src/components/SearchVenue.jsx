@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import VenueList from './VenueList';
+import API_BASE_URL from '../config/api';
 
 const SearchVenue = ({ onSearch }) => {
   const [location, setLocation] = useState('');
@@ -10,7 +11,7 @@ const SearchVenue = ({ onSearch }) => {
   const handleSearch = async () => {
     try {
       const res = await axios.get(
-        `https://playgo-backend.onrender.com/api/locations/search?q=${location}`
+        `${API_BASE_URL}/api/locations/search?q=${location}`
       );
       setVenuesData(res.data);
       setError('');

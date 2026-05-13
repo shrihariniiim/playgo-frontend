@@ -2,13 +2,14 @@ import React, { useEffect, useState } from "react";
 import { Calendar, Clock, User } from "lucide-react";
 import axios from "axios";
 import NavBar from "./NavBar";
+import API_BASE_URL from '../config/api';
 const VenueBookingsMini = ({ venueId }) => {
   const [bookings, setBookings] = useState([]);
 
   useEffect(() => {
     if (!venueId) return;
     axios
-      .get(`https://playgo-backend.onrender.com/api/bookings/venue/${venueId}`)
+      .get(`${API_BASE_URL}/api/bookings/venue/${venueId}`)
       .then(res => setBookings(res.data))
       .catch(() => setBookings([]));
   }, [venueId]);

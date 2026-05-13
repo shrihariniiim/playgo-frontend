@@ -1,6 +1,7 @@
 
 
 import React, { useEffect, useState } from "react";
+import API_BASE_URL from '../config/api';
 
 function BookingList({ location, searchTrigger }) {
   const [players, setPlayers] = useState([]);
@@ -11,7 +12,7 @@ function BookingList({ location, searchTrigger }) {
       return;
     }
 
-    fetch(`https://playgo-backend.onrender.com/api/bookings/players?location=${encodeURIComponent(location)}`)
+    fetch(`${API_BASE_URL}/api/bookings/players?location=${encodeURIComponent(location)}`)
       .then((res) => res.json())
       .then((data) => setPlayers(data))
       .catch((err) => console.error("Error fetching players:", err));

@@ -3,6 +3,7 @@ import NavBar from './NavBar';
 import Footer from './Footer';
 import VenueList from './VenueList';
 import axios from "axios";
+import API_BASE_URL from '../config/api';
 
 const Book = () => {
   const [allVenues, setAllVenues] = useState([]);
@@ -10,7 +11,7 @@ const Book = () => {
 
   useEffect(() => {
     // Fetch all locations and flatten all venues
-    axios.get("https://playgo-backend.onrender.com/api/locations/get")
+    axios.get(`${API_BASE_URL}/api/locations/get`)
       .then(res => {
         // Flatten all venues from all locations
         const venues = res.data.flatMap(loc =>

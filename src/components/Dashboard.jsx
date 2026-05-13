@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import axios from "axios";
+import API_BASE_URL from '../config/api';
 
 function Dashboard() {
   const user = JSON.parse(localStorage.getItem("user"));
@@ -23,7 +24,7 @@ function Dashboard() {
 
   const fetchLocations = async () => {
     try {
-      const res = await axios.get("https://playgo-backend.onrender.com/api/locations/get");
+      const res = await axios.get(`${API_BASE_URL}/api/locations/get`);
       setLocations(res.data);
     } catch (err) {
       console.error("Failed to fetch locations", err);
@@ -45,7 +46,7 @@ function Dashboard() {
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        `https://playgo-backend.onrender.com/api/locations/add`,
+        `${API_BASE_URL}/api/locations/add`,
         {
           location: location.trim(),
           venue: {
